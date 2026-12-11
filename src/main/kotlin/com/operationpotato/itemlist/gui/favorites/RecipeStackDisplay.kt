@@ -6,7 +6,7 @@ import com.operationpotato.itemlist.gui.StackDisplay
 import com.operationpotato.itemlist.utils.SkyBlockItemCategory
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.world.item.ItemStack
@@ -24,9 +24,9 @@ class RecipeStackDisplay(val recipe: Recipe<*>, lazyStack: LazyItemStack, type: 
 		return lines
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, RECIPE_BACKGROUND, x, y, width, height)
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+		graphics.blitSprite(GuiPipeline.TEXTURED, RECIPE_BACKGROUND, x, y, width, height)
+		super.extractWidgetRenderState(graphics)
 	}
 
 	override fun onClick(event: MouseButtonEvent, doubleClick: Boolean) {

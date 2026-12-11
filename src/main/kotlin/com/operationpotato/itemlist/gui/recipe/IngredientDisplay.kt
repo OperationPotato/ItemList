@@ -10,7 +10,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.input.MouseButtonInfo
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -40,25 +40,20 @@ class IngredientDisplay(
 		return stack.getTooltipLines(Item.TooltipContext.of(McLevel.self), McPlayer.self, tooltipStyle) + extraTooltip
 	}
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		if (stack.isEmpty) return
 
 		graphics.pushPop {
 			graphics.translate(x, y)
 			if (isHovered) graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED, HIGHLIGHT_BACK, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
+				GuiPipeline.TEXTURED, HIGHLIGHT_BACK, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
 			)
 
 			graphics.fakeItem(stack, 0, 0)
 			if (showStackSize) graphics.itemDecorations(McFont.self, stack, 0, 0)
 
 			if (isHovered) graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED, HIGHLIGHT_FRONT, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
+				GuiPipeline.TEXTURED, HIGHLIGHT_FRONT, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
 			)
 		}
 
@@ -66,7 +61,9 @@ class IngredientDisplay(
 			IconographicCompat.withItem(stack) {
 				graphics.setComponentTooltipForNextFrame(
 					McFont.self, getTooltipLines(),
-					mouseX, mouseY, stack.get(DataComponents.TOOLTIP_STYLE)
+					//~ if >26.3 'mouse' -> 'graphics.mouse', ',' -> '(),'
+					graphics.mouseX(), graphics.mouseY(),
+					stack.get(DataComponents.TOOLTIP_STYLE)
 				)
 			}
 		}

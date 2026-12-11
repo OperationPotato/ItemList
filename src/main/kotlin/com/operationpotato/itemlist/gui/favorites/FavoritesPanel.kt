@@ -51,7 +51,7 @@ class FavoritesPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPane
 	override fun getListWidget(): AbstractItemList = listWidget
 
 	override fun keyPressed(event: KeyEvent): Boolean {
-		if (!this.visible) return false
+		if (!this.isVisible) return false
 		recipeWidget?.let {
 			if (it.isHovered && it.keyPressed(event)) return true
 		}
@@ -77,8 +77,8 @@ class FavoritesPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPane
 		updatePosition()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-		recipeWidget?.extractRenderState(graphics, mouseX, mouseY, a)
-		listWidget.extractRenderState(graphics, mouseX, mouseY, a)
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+		recipeWidget?.extractRenderState(graphics)
+		listWidget.extractRenderState(graphics)
 	}
 }

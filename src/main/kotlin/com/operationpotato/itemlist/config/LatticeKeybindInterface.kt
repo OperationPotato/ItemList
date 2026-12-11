@@ -21,7 +21,7 @@ class LatticeKeybindInterface(val keyMapping: KeyMapping) : KeybindInterface {
 		val value = when (type) {
 			//~ if >=26.3 'KEYSYM.' -> 'KEYBOARD.'
 			LatticeInputType.KEYSYM -> InputConstants.Type.KEYBOARD.getOrCreate(value)
-			//~ if >=26.3 '.SCANCODE' -> '.KEYBOARD'
+			//~ if >=26.3 '.SCANCODE.' -> '.KEYBOARD.'
 			LatticeInputType.SCANCODE -> InputConstants.Type.KEYBOARD.getOrCreate(value)
 			LatticeInputType.MOUSE -> InputConstants.Type.MOUSE.getOrCreate(value)
 		}

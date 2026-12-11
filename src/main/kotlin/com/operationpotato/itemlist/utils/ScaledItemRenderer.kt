@@ -7,7 +7,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.renderer.SubmitNodeCollector
 import net.minecraft.client.renderer.item.TrackingItemStackRenderState
 import net.minecraft.client.renderer.state.gui.BlitRenderState
@@ -66,7 +66,7 @@ class ScaledItemRenderer : PictureInPictureRenderer<ScaledItemRenderer.State>() 
 	override fun blitTexture(state: State, gui: GuiRenderState) {
 		gui.addBlitToCurrentLayer(
 			BlitRenderState(
-				RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA,
+				GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA,
 				TextureSetup.singleTexture(
 					this.textureView!!,
 					RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR),

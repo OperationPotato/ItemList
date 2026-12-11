@@ -63,7 +63,7 @@ class CollapsibleStackDisplay(
 	}
 
 	override fun isMouseOver(mouseX: Double, mouseY: Double): Boolean {
-		if (!this.active || !this.visible) return false
+		if (!this.active || !this.isVisible) return false
 
 		val overParent = mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
 		if (overParent) return true
@@ -81,13 +81,12 @@ class CollapsibleStackDisplay(
 		hoveredChildIndex = -1
 	}
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		createStackIfEmpty()
+		//? if >26.3 {
+		val mouseX = graphics.mouseX()
+		val mouseY = graphics.mouseY()
+		//? }
 
 		val overParent = mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
 		val (cols, _, popoutX, popoutY, expandedWidth, expandedHeight) = getPopOutState()
@@ -110,7 +109,7 @@ class CollapsibleStackDisplay(
 		}
 
 		if (!isExpanded) {
-			super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+			super.extractWidgetRenderState(graphics)
 			graphics.pushPop {
 				graphics.translate(x, y)
 				graphics.scale(scale, scale)

@@ -16,12 +16,7 @@ class TemporalTextWidget(x: Int, y: Int, val time: Duration, message: Component,
 
 	private var createdAt = currentInstant()
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		graphics.fill(x - PADDING, y - PADDING, x + width + PADDING, y + height + PADDING, BACKGROUND_COLOR)
 		graphics.text(font, message, x, y, CommonColors.WHITE)
 	}
