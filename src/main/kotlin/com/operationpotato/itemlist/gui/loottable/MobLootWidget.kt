@@ -66,8 +66,8 @@ class MobLootWidget(val mob: Mob, lootTable: LootTable, width: Int = 176) :
 		container.arrangeElements()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-		container.visitWidgets { widget -> widget.extractRenderState(graphics, mouseX, mouseY, a) }
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+		container.visitWidgets { widget -> widget.extractRenderState(graphics) }
 	}
 
 	// Needed for clicks inside IngredientDisplay

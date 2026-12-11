@@ -79,9 +79,9 @@ object SkyBlockItemList : ClientModInitializer {
 			}
 			itemPanel.setSize(panelWidth - 2, h)
 			itemPanel.updatePosition()
-			itemPanel.visible = ConfigManager.get().general.enabled
+			itemPanel.isVisible = ConfigManager.get().general.enabled
 			itemPanel.added()
-			if (tooSmall) itemPanel.visible = false
+			if (tooSmall) itemPanel.isVisible = false
 
 			Screens.getWidgets(screen).add(itemPanel)
 
@@ -98,15 +98,15 @@ object SkyBlockItemList : ClientModInitializer {
 			}
 			favPanel.setSize(favPanelWidth - 2, h)
 			favPanel.updatePosition()
-			favPanel.visible = ConfigManager.get().general.enabled && ConfigManager.get().favoritesList.enableFavorites
-			if (favPanelWidth < 80) favPanel.visible = false
+			favPanel.isVisible = ConfigManager.get().general.enabled && ConfigManager.get().favoritesList.enableFavorites
+			if (favPanelWidth < 80) favPanel.isVisible = false
 
 			Screens.getWidgets(screen).add(favPanel)
 
 			var modName: String? = PluginManager.onScreenOpened(screen)
 			if (modName != null) {
-				itemPanel.visible = false
-				favPanel.visible = false
+				itemPanel.isVisible = false
+				favPanel.isVisible = false
 			}
 
 			val mouseScroll = ScreenMouseEvents.allowMouseScroll(screen)
@@ -128,9 +128,9 @@ object SkyBlockItemList : ClientModInitializer {
 						Text.of("Item list was previously hidden by $modName.").withColor(TextColor.YELLOW).send()
 						modName = null
 					}
-					itemPanel.visible = !itemPanel.visible
-					favPanel.visible = itemPanel.visible && ConfigManager.get().favoritesList.enableFavorites
-					ConfigManager.get().general.enabled = itemPanel.visible
+					itemPanel.isVisible = !itemPanel.isVisible
+					favPanel.isVisible = itemPanel.isVisible && ConfigManager.get().favoritesList.enableFavorites
+					ConfigManager.get().general.enabled = itemPanel.isVisible
 					return@register false
 				}
 				if (!favPanel.onScreenKeyPress(screen, event)) return@register false
@@ -140,13 +140,13 @@ object SkyBlockItemList : ClientModInitializer {
 			val beforeExtract = ScreenEvents.beforeExtract(screen)
 			beforeExtract.addPhaseOrdering(Event.DEFAULT_PHASE, latePhase)
 			beforeExtract.register(latePhase) { _, _, _, _, _ ->
-				if (!itemPanel.visible) return@register
+				if (!itemPanel.isVisible) return@register
 				PluginManager.refreshExclusionZones()
 			}
 
 			ScreenEvents.remove(screen).register {
 				PluginManager.onScreenClosed()
-				if (modName == null && !tooSmall) ConfigManager.get().general.enabled = itemPanel.visible
+				if (modName == null && !tooSmall) ConfigManager.get().general.enabled = itemPanel.isVisible
 				favPanel.focused = null
 				favPanel.removed()
 				itemPanel.focused = null

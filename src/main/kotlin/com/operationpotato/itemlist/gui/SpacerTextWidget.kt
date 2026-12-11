@@ -9,12 +9,7 @@ import net.minecraft.util.CommonColors
 
 class SpacerTextWidget(width: Int, message: Component, val font: Font) :
 	AbstractWidget(0, 0, width, font.lineHeight, message) {
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		graphics.centeredText(font, message, x + (width / 2), y, CommonColors.WHITE)
 	}
 

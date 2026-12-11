@@ -77,12 +77,7 @@ open class StackDisplay(
 		}
 	}
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		createStackIfEmpty()
 		extractStack(graphics, stack, x, y, isHovered)
 		if (isHovered) {

@@ -21,9 +21,9 @@ class FilterableEditBox(
 		return super.mouseClicked(event, doubleClick)
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
-		filterButton.extractRenderState(graphics, mouseX, mouseY, a)
+		filterButton.extractRenderState(graphics)
 	}
 
 	override fun mouseScrolled(x: Double, y: Double, scrollX: Double, scrollY: Double): Boolean {

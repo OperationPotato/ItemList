@@ -13,12 +13,7 @@ import net.minecraft.util.CommonColors
 class ExclusionZoneDebugWidget : AbstractWidget(0, 0, 0, 0, Component.empty()) {
 	val color = ARGB.multiplyAlpha(CommonColors.RED, 0.5f)
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		PluginManager.getExclusionZones().forEach {
 			val area = it.area
 			graphics.fill(area.x, area.y, area.right, area.bottom, color)

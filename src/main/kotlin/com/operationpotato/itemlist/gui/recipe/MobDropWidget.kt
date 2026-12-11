@@ -83,9 +83,9 @@ class MobDropWidget(val mob: Mob, width: Int = 176) : AbstractWidget(0, 0, width
 		container.arrangeElements()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		container.visitWidgets { widget ->
-			widget.extractRenderState(graphics, mouseX, mouseY, a)
+			widget.extractRenderState(graphics)
 		}
 	}
 

@@ -97,14 +97,14 @@ class ItemPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPanel(x, 
 
 	fun updateListVisibility(search: String, category: SkyBlockItemCategory, isExpression: Boolean) {
 		val hasSearch by lazy { search.isNotEmpty() && !isExpression }
-		itemListWidget.visible = when (ConfigManager.get().mainList.hideListWhen) {
+		itemListWidget.isVisible = when (ConfigManager.get().mainList.hideListWhen) {
 			HideListType.SEARCH -> hasSearch
 			HideListType.FILTER -> hasSearch || category != SkyBlockItemCategory.ALL
 			HideListType.NEVER -> true
 		}
 		// top bar layout might not be initialized yet, so:
-		prevPageButton.visible = itemListWidget.visible
-		nextPageButton.visible = itemListWidget.visible
+		prevPageButton.isVisible = itemListWidget.isVisible
+		nextPageButton.isVisible = itemListWidget.isVisible
 	}
 
 	override fun updatePosition() {
@@ -200,7 +200,7 @@ class ItemPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPanel(x, 
 	}
 
 	fun updateSearchResult() {
-		if (itemListWidget.visibleChildren.isEmpty() && calculatorResult.first.isEmpty()) {
+		if (itemListWidget.isVisibleChildren.isEmpty() && calculatorResult.first.isEmpty()) {
 			searchBox.setTextColor(CommonColors.SOFT_RED)
 		} else {
 			searchBox.setTextColor(CommonColors.TEXT_GRAY)
@@ -260,7 +260,7 @@ class ItemPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPanel(x, 
 	override fun getListWidget(): AbstractItemList = itemListWidget
 
 	override fun keyPressed(event: KeyEvent): Boolean {
-		if (!this.visible) return false
+		if (!this.isVisible) return false
 		if (this.searchBox.isFocused) {
 			this.searchBox.keyPressed(event)
 			return true
@@ -273,13 +273,8 @@ class ItemPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPanel(x, 
 		return itemListWidget.keyPressed(event)
 	}
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
-		children.forEach { it.extractRenderState(graphics, mouseX, mouseY, a) }
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+		children.forEach { it.extractRenderState(graphics) }
 
 		if (calculatorResult.first.isNotEmpty()) {
 			val message = Text.of(calculatorResult.first, calculatorResultColor)

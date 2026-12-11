@@ -159,12 +159,7 @@ abstract class AbstractItemList(width: Int, height: Int) :
 		return super.getChildAt(mouseX, mouseY)
 	}
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		if (PluginManager.didExclusionZonesChange()) updatePositionsAsync()
 		if (shouldShowPageText()) graphics.centeredText(
 			McFont.self, Component.literal("${currentPage}/${maxPages}"),
@@ -191,9 +186,9 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			}
 		}
 
-		expandedWidget?.extractRenderState(graphics, mouseX, mouseY, a)
+		expandedWidget?.extractRenderState(graphics)
 
-		scrollAmountWidget?.extractRenderState(graphics, mouseX, mouseY, a)
+		scrollAmountWidget?.extractRenderState(graphics)
 		if (scrollAmountWidget?.expired() == true) scrollAmountWidget = null
 		graphics.disableScissor()
 	}
