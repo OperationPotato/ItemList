@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.AbstractCycleButton
 import net.minecraft.client.gui.components.CycleButton
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.util.CommonColors
@@ -42,7 +42,7 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 
 	override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
 		graphics.blitSprite(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			FILTER,
 			x,
 			y,

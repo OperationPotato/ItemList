@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.AbstractWidget
 import net.minecraft.client.gui.narration.NarrationElementOutput
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.input.MouseButtonInfo
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.core.component.DataComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -64,7 +64,7 @@ open class StackDisplay(
 			graphics.translate(x, y)
 			graphics.scale(scale, scale)
 			if (isHovered) graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED, HIGHLIGHT_BACK, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
+				GuiPipeline.TEXTURED, HIGHLIGHT_BACK, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
 			)
 			if (scale > 1f && ConfigManager.get().general.nonPixelatedItemScale) {
 				ScaledItemRenderer.extract(graphics, stack, 0, 0)
@@ -72,7 +72,7 @@ open class StackDisplay(
 				graphics.fakeItem(stack, 0, 0)
 			}
 			if (isHovered) graphics.blitSprite(
-				RenderPipelines.GUI_TEXTURED, HIGHLIGHT_FRONT, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
+				GuiPipeline.TEXTURED, HIGHLIGHT_FRONT, -4, -4, HIGHLIGHT_SIZE, HIGHLIGHT_SIZE
 			)
 		}
 	}

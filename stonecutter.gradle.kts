@@ -30,6 +30,15 @@ stonecutter parameters {
 				".visible",
 				".isVisible"
 			)
+
+			replace(
+				"import net.minecraft.client.renderer.RenderPipelines",
+				"import net.minecraft.client.gui.GuiPipeline"
+			)
+			replace(
+				"RenderPipelines.GUI_",
+				"GuiPipeline."
+			)
 		}
 	}
 }
