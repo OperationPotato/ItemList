@@ -184,7 +184,11 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			if (it !== expandedWidget) {
 				if (it is CollapsibleStackDisplay) it.resetState()
 				//? if >26.3 {
-				graphics.extractWithoutMouse {
+				if (expandedWidget != null) {
+					graphics.extractWithoutMouse {
+						it.extractRenderState(graphics)
+					}
+				} else {
 					it.extractRenderState(graphics)
 				}
 				//? } else {
