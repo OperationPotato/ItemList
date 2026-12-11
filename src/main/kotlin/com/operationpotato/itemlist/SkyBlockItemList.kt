@@ -139,7 +139,7 @@ object SkyBlockItemList : ClientModInitializer {
 			}
 			val beforeExtract = ScreenEvents.beforeExtract(screen)
 			beforeExtract.addPhaseOrdering(Event.DEFAULT_PHASE, latePhase)
-			//~ if >26.3 '{ _, _, _, _, _ ->' -> '{ _, _, ->'
+			//~ if >26.3 '{ _, _, _, _, _ ->' -> '{ _, _ ->'
 			beforeExtract.register(latePhase) { _, _ ->
 				if (!itemPanel.isVisible) return@register
 				PluginManager.refreshExclusionZones()

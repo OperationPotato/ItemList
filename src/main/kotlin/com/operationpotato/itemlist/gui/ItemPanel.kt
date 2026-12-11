@@ -200,6 +200,8 @@ class ItemPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPanel(x, 
 	}
 
 	fun updateSearchResult() {
+		// temporary swap to fix replacement issue
+		//~ if >26.3 '.visibleChildren' -> '.visibleChildren'
 		if (itemListWidget.visibleChildren.isEmpty() && calculatorResult.first.isEmpty()) {
 			searchBox.setTextColor(CommonColors.SOFT_RED)
 		} else {

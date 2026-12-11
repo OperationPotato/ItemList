@@ -36,8 +36,8 @@ stonecutter parameters {
 			)
 
 			replace(
-				".visible ",
-				".isVisible "
+				".visible",
+				".isVisible"
 			)
 
 			replace(

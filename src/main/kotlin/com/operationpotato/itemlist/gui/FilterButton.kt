@@ -61,6 +61,10 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 				SkyBlockItemCategory.CUSTOM -> SkyBlockItemCategory.ALL
 				else -> SkyBlockItemCategory.ALL
 			}
+			//? if >26.3 {
+			index = value.ordinal
+			updateValue(value)
+			//? }
 			onValueChanged(this, value)
 		}
 		this.playDownSound(Minecraft.getInstance().soundManager)
