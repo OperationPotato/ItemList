@@ -84,7 +84,9 @@ open class StackDisplay(
 			IconographicCompat.withItem(stack) {
 				graphics.setComponentTooltipForNextFrame(
 					McFont.self, getTooltipLines(stack),
-					mouseX, mouseY, stack.get(DataComponents.TOOLTIP_STYLE)
+					//~ if >26.3 'mouse' -> 'graphics.mouse', ',' -> '(),'
+					graphics.mouseX(), graphics.mouseY(),
+					stack.get(DataComponents.TOOLTIP_STYLE)
 				)
 			}
 		}

@@ -26,7 +26,8 @@ abstract class AbstractPopupScreen(title: Component, val parent: Screen?) : Scre
 	}
 
 	override fun extractBackground(graphics: GuiGraphicsExtractor) {
-		parent?.extractRenderState(graphics, -1, -1, a)
+		//~ if >26.3 ', -1, -1, a)' -> ')'
+		parent?.extractRenderState(graphics)
 		graphics.fill(0, 0, width, height, BACKGROUND_COLOR)
 		super.extractBackground(graphics)
 	}

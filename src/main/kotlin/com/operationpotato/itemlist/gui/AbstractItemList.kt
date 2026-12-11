@@ -166,6 +166,10 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			x + width / 2, y + McFont.height, CommonColors.WHITE
 		)
 		graphics.enableScissor(x, y, x + width - horizontalPadding, y + height)
+		//? if 26.4 {
+		val mouseX = graphics.mouseX()
+		val mouseY = graphics.mouseY()
+		//? }
 
 		var expandedWidget: CollapsibleStackDisplay? = null
 		layout.visitPageWidgets {
@@ -175,14 +179,20 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			}
 		}
 
-		// Needs to be -1,-1 when rendering collapsed stuff so the items below don't render their tooltip
-		val renderMouseX = if (expandedWidget != null) -1 else mouseX
-		val renderMouseY = if (expandedWidget != null) -1 else mouseY
 
 		layout.visitPageWidgets {
 			if (it !== expandedWidget) {
 				if (it is CollapsibleStackDisplay) it.resetState()
+				//? if >26.3 {
+				graphics.extractWithoutMouse {
+					it.extractRenderState(graphics)
+				}
+				//? } else {
+				/*// Needs to be -1,-1 when rendering collapsed stuff so the items below don't render their tooltip
+				val renderMouseX = if (expandedWidget != null) -1 else mouseX
+				val renderMouseY = if (expandedWidget != null) -1 else mouseY
 				it.extractRenderState(graphics, renderMouseX, renderMouseY, a)
+				*///? }
 			}
 		}
 

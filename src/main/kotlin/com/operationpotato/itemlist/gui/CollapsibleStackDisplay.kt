@@ -83,6 +83,10 @@ class CollapsibleStackDisplay(
 
 	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		createStackIfEmpty()
+		//? if 26.4 {
+		val mouseX = graphics.mouseX()
+		val mouseY = graphics.mouseY()
+		//? }
 
 		val overParent = mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
 		val (cols, _, popoutX, popoutY, expandedWidth, expandedHeight) = getPopOutState()
@@ -105,7 +109,7 @@ class CollapsibleStackDisplay(
 		}
 
 		if (!isExpanded) {
-			super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+			super.extractWidgetRenderState(graphics)
 			graphics.pushPop {
 				graphics.translate(x, y)
 				graphics.scale(scale, scale)

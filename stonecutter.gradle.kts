@@ -9,6 +9,15 @@ stonecutter parameters {
 			)
 
 			replace(
+				"fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {",
+				"fun extractContents(graphics: GuiGraphicsExtractor) {"
+			)
+
+			replace(
+				".extractWidgetRenderState(graphics, mouseX, mouseY, a)",
+				".extractWidgetRenderState(graphics)"
+			)
+			replace(
 				"fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float)",
 				"fun extractWidgetRenderState(graphics: GuiGraphicsExtractor)"
 			)
@@ -27,8 +36,8 @@ stonecutter parameters {
 			)
 
 			replace(
-				".visible",
-				".isVisible"
+				".visible ",
+				".isVisible "
 			)
 
 			replace(

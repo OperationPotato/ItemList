@@ -22,7 +22,7 @@ class FilterableEditBox(
 	}
 
 	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+		super.extractWidgetRenderState(graphics)
 		filterButton.extractRenderState(graphics)
 	}
 

@@ -40,7 +40,7 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 
 	override fun shouldTakeFocusAfterInteraction(): Boolean = false
 
-	override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractContents(graphics: GuiGraphicsExtractor) {
 		graphics.blitSprite(
 			GuiPipeline.TEXTURED,
 			FILTER,

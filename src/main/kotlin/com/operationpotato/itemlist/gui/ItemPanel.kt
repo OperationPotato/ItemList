@@ -200,7 +200,7 @@ class ItemPanel(x: Int, y: Int, width: Int, height: Int) : AbstractItemPanel(x, 
 	}
 
 	fun updateSearchResult() {
-		if (itemListWidget.isVisibleChildren.isEmpty() && calculatorResult.first.isEmpty()) {
+		if (itemListWidget.visibleChildren.isEmpty() && calculatorResult.first.isEmpty()) {
 			searchBox.setTextColor(CommonColors.SOFT_RED)
 		} else {
 			searchBox.setTextColor(CommonColors.TEXT_GRAY)

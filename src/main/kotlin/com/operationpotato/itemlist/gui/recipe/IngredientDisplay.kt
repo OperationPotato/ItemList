@@ -61,7 +61,9 @@ class IngredientDisplay(
 			IconographicCompat.withItem(stack) {
 				graphics.setComponentTooltipForNextFrame(
 					McFont.self, getTooltipLines(),
-					mouseX, mouseY, stack.get(DataComponents.TOOLTIP_STYLE)
+					//~ if >26.3 'mouse' -> 'graphics.mouse', ',' -> '(),'
+					graphics.mouseX(), graphics.mouseY(),
+					stack.get(DataComponents.TOOLTIP_STYLE)
 				)
 			}
 		}

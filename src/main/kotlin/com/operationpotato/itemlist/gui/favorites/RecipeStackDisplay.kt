@@ -26,7 +26,7 @@ class RecipeStackDisplay(val recipe: Recipe<*>, lazyStack: LazyItemStack, type: 
 
 	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		graphics.blitSprite(GuiPipeline.TEXTURED, RECIPE_BACKGROUND, x, y, width, height)
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, a)
+		super.extractWidgetRenderState(graphics)
 	}
 
 	override fun onClick(event: MouseButtonEvent, doubleClick: Boolean) {
