@@ -7,6 +7,8 @@ import com.operationpotato.itemlist.utils.SkyBlockItemCategory
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+//? if >26.3
+import net.minecraft.client.gui.components.AbstractCycleButton
 import net.minecraft.client.gui.components.CycleButton
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.input.MouseButtonEvent
@@ -19,7 +21,9 @@ import java.util.function.Consumer
 class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBlockItemCategory>) :
 	CycleButton<SkyBlockItemCategory>(
 		0, 0, 16, 16,
-		Component.empty(), Component.literal("Filter"),
+		//? if <26.4
+		//Component.empty(),
+		Component.literal("Filter"),
 		0,
 		default,
 		{ default },
@@ -71,7 +75,8 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 	companion object {
 		val FILTER: Identifier = SkyBlockItemList.id("filter")
 
-		fun onValueChanged(btn: CycleButton<SkyBlockItemCategory>, category: SkyBlockItemCategory) {
+		//~ if >26.3 'CycleButton<' -> 'AbstractCycleButton<'
+		fun onValueChanged(btn: AbstractCycleButton<SkyBlockItemCategory>, category: SkyBlockItemCategory) {
 			if (btn !is FilterButton) return
 			updateColor(btn, category)
 			btn.consumer.accept(category)
