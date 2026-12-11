@@ -81,7 +81,8 @@ object IngredientCodecs {
 	val CRAFTING_INGREDIENT: Codec<CraftingIngredient> = Codec.of(
 		DISPATCH as Encoder<CraftingIngredient>,
 		object : Decoder<CraftingIngredient> {
-			override fun <T> decode(ops: DynamicOps<T>, input: T): DataResult<Pair<CraftingIngredient, T>> {
+			//~ if >26.3 'fun <T> ' -> 'fun <T: Any> '
+			override fun <T: Any> decode(ops: DynamicOps<T>, input: T): DataResult<Pair<CraftingIngredient, T>> {
 				val typeElement = ops.get(input, "type").result()
 				if (typeElement.isEmpty) {
 					return ITEM.codec().decode(ops, input).map { Pair.of(it.first as CraftingIngredient, it.second) }
