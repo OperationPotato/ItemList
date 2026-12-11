@@ -40,7 +40,7 @@ class MobDropWidget(val mob: Mob, width: Int = 176) : AbstractWidget(0, 0, width
 		)
 
 		val grid = GridLayout().apply { spacing(2) }
-		var index = 0
+		@Suppress("CAN_BE_VAL") var index = 0
 
 		val allDrops = mob.lootTables.flatMap { it.drops }
 		allDrops.forEach { drop ->

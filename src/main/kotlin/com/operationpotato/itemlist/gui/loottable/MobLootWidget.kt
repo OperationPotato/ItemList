@@ -40,7 +40,7 @@ class MobLootWidget(val mob: Mob, lootTable: LootTable, width: Int = 176) :
 		)
 
 		val grid = GridLayout().apply { spacing(2) }
-		var index = 0
+		@Suppress("CAN_BE_VAL") var index = 0
 
 		lootTable.drops.forEach { drop ->
 			val stack = drop.toItemStack()
