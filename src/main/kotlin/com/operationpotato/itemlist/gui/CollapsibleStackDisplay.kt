@@ -83,7 +83,7 @@ class CollapsibleStackDisplay(
 
 	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		createStackIfEmpty()
-		//? if 26.4 {
+		//? if >26.3 {
 		val mouseX = graphics.mouseX()
 		val mouseY = graphics.mouseY()
 		//? }

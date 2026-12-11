@@ -166,7 +166,7 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			x + width / 2, y + McFont.height, CommonColors.WHITE
 		)
 		graphics.enableScissor(x, y, x + width - horizontalPadding, y + height)
-		//? if 26.4 {
+		//? if >26.3 {
 		val mouseX = graphics.mouseX()
 		val mouseY = graphics.mouseY()
 		//? }
