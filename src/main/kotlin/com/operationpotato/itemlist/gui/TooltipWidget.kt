@@ -12,6 +12,6 @@ class TooltipWidget(tooltip: Component, width: Int, height: Int) :
 		this.setTooltip(Tooltip.create(tooltip))
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {}
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {}
 	override fun updateWidgetNarration(output: NarrationElementOutput) {}
 }

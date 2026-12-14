@@ -15,13 +15,16 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.getSkyBlockId
 
 // TODO: Better search filtering
 object SearchUtils {
-	fun transformSearch(raw: String): List<Search> {
-		val fuzzy = ConfigManager.get().mainList.fuzzySearch
+	fun transformSearch(
+		raw: String,
+		fuzzy: Boolean = ConfigManager.get().mainList.fuzzySearch,
+		allowAllWords: Boolean = true,
+	): List<Search> {
 		return raw.split("|").map {
 			val part = it.trim()
 			if (part.startsWith("#")) IdentifierSearch(part.substring(1))
 			else it.split("&").map { text ->
-				TextSearch(text.trim(), fuzzy)
+				TextSearch(text.trim(), fuzzy, allowAllWords)
 			}.let { res ->
 				if (res.size == 1) res.first() else AndSearch(res)
 			}
