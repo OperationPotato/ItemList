@@ -159,18 +159,17 @@ abstract class AbstractItemList(width: Int, height: Int) :
 		return super.getChildAt(mouseX, mouseY)
 	}
 
-	override fun extractWidgetRenderState(
-		graphics: GuiGraphicsExtractor,
-		mouseX: Int,
-		mouseY: Int,
-		a: Float
-	) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		if (PluginManager.didExclusionZonesChange()) updatePositionsAsync()
 		if (shouldShowPageText()) graphics.centeredText(
 			McFont.self, Component.literal("${currentPage}/${maxPages}"),
 			x + width / 2, y + McFont.height, CommonColors.WHITE
 		)
 		graphics.enableScissor(x, y, x + width - horizontalPadding, y + height)
+		//? if >26.3 {
+		val mouseX = graphics.mouseX()
+		val mouseY = graphics.mouseY()
+		//? }
 
 		var expandedWidget: CollapsibleStackDisplay? = null
 		layout.visitPageWidgets {
@@ -180,20 +179,30 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			}
 		}
 
-		// Needs to be -1,-1 when rendering collapsed stuff so the items below don't render their tooltip
-		val renderMouseX = if (expandedWidget != null) -1 else mouseX
-		val renderMouseY = if (expandedWidget != null) -1 else mouseY
 
 		layout.visitPageWidgets {
 			if (it !== expandedWidget) {
 				if (it is CollapsibleStackDisplay) it.resetState()
+				//? if >26.3 {
+				if (expandedWidget != null) {
+					graphics.extractWithoutMouse {
+						it.extractRenderState(graphics)
+					}
+				} else {
+					it.extractRenderState(graphics)
+				}
+				//? } else {
+				/*// Needs to be -1,-1 when rendering collapsed stuff so the items below don't render their tooltip
+				val renderMouseX = if (expandedWidget != null) -1 else mouseX
+				val renderMouseY = if (expandedWidget != null) -1 else mouseY
 				it.extractRenderState(graphics, renderMouseX, renderMouseY, a)
+				*///? }
 			}
 		}
 
-		expandedWidget?.extractRenderState(graphics, mouseX, mouseY, a)
+		expandedWidget?.extractRenderState(graphics)
 
-		scrollAmountWidget?.extractRenderState(graphics, mouseX, mouseY, a)
+		scrollAmountWidget?.extractRenderState(graphics)
 		if (scrollAmountWidget?.expired() == true) scrollAmountWidget = null
 		graphics.disableScissor()
 	}

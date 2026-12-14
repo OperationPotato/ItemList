@@ -40,7 +40,7 @@ class MobLootWidget(val mob: Mob, lootTable: LootTable, width: Int = 176) :
 		)
 
 		val grid = GridLayout().apply { spacing(2) }
-		var index = 0
+		@Suppress("CAN_BE_VAL") var index = 0
 
 		lootTable.drops.forEach { drop ->
 			val stack = drop.toItemStack()
@@ -66,8 +66,8 @@ class MobLootWidget(val mob: Mob, lootTable: LootTable, width: Int = 176) :
 		container.arrangeElements()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-		container.visitWidgets { widget -> widget.extractRenderState(graphics, mouseX, mouseY, a) }
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+		container.visitWidgets { widget -> widget.extractRenderState(graphics) }
 	}
 
 	// Needed for clicks inside IngredientDisplay
