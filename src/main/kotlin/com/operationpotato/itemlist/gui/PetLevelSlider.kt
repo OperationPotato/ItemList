@@ -28,7 +28,7 @@ class PetLevelSlider(
 	var level = level.coerceIn(1, levels)
 		private set
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		val active = dragging || isHovered
 		val trackY = y + (height - TRACK_HEIGHT) / 2
 		graphics.fill(x, trackY, x + TRACK_WIDTH, trackY + TRACK_HEIGHT, if (active) ACTIVE_COLOR else TRACK_COLOR)
