@@ -112,9 +112,9 @@ abstract class AbstractRecipeWidget(val recipe: Recipe<*>, width: Int, height: I
 		container.arrangeElements()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		container.visitWidgets { widget ->
-			widget.extractRenderState(graphics, mouseX, mouseY, a)
+			widget.extractRenderState(graphics)
 		}
 	}
 

@@ -7,10 +7,12 @@ import com.operationpotato.itemlist.utils.SkyBlockItemCategory
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+//? if >26.3
+import net.minecraft.client.gui.components.AbstractCycleButton
 import net.minecraft.client.gui.components.CycleButton
 import net.minecraft.client.gui.components.Tooltip
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.util.CommonColors
@@ -19,7 +21,9 @@ import java.util.function.Consumer
 class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBlockItemCategory>) :
 	CycleButton<SkyBlockItemCategory>(
 		0, 0, 16, 16,
-		Component.empty(), Component.literal("Filter"),
+		//? if <26.4
+		//Component.empty(),
+		Component.literal("Filter"),
 		0,
 		default,
 		{ default },
@@ -36,9 +40,9 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 
 	override fun shouldTakeFocusAfterInteraction(): Boolean = false
 
-	override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractContents(graphics: GuiGraphicsExtractor) {
 		graphics.blitSprite(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			FILTER,
 			x,
 			y,
@@ -57,6 +61,10 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 				SkyBlockItemCategory.CUSTOM -> SkyBlockItemCategory.ALL
 				else -> SkyBlockItemCategory.ALL
 			}
+			//? if >26.3 {
+			index = value.ordinal
+			updateValue(value)
+			//? }
 			onValueChanged(this, value)
 		}
 		this.playDownSound(Minecraft.getInstance().soundManager)
@@ -71,7 +79,8 @@ class FilterButton(default: SkyBlockItemCategory, val consumer: Consumer<SkyBloc
 	companion object {
 		val FILTER: Identifier = SkyBlockItemList.id("filter")
 
-		fun onValueChanged(btn: CycleButton<SkyBlockItemCategory>, category: SkyBlockItemCategory) {
+		//~ if >26.3 'CycleButton<' -> 'AbstractCycleButton<'
+		fun onValueChanged(btn: AbstractCycleButton<SkyBlockItemCategory>, category: SkyBlockItemCategory) {
 			if (btn !is FilterButton) return
 			updateColor(btn, category)
 			btn.consumer.accept(category)

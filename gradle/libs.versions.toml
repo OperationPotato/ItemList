@@ -1,8 +1,8 @@
 [versions]
-fabric-loader = "0.19.3"
-fabric-language-kotlin = "1.14.2+kotlin.2.4.21"
-fabric-loom = "1.18-SNAPSHOT"
-kotlin = "2.4.21"
+fabric-loader = "0.20.1"
+fabric-language-kotlin = "1.14.4+kotlin.2.5.0"
+fabric-loom = "1.19-SNAPSHOT"
+kotlin = "2.5.0"
 
 keval = "1.1.1"
 lattice = "2.1.0"

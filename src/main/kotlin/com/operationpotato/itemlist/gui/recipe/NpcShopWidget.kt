@@ -62,8 +62,8 @@ class NpcShopWidget private constructor(npc: String, results: List<ItemStack>, w
 		container.arrangeElements()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-		container.visitWidgets { widget -> widget.extractRenderState(graphics, mouseX, mouseY, a) }
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+		container.visitWidgets { widget -> widget.extractRenderState(graphics) }
 	}
 
 	override fun isValidClickButton(info: MouseButtonInfo): Boolean {
