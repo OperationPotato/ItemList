@@ -83,7 +83,7 @@ class KatRecipeWidget(private val kat: KatRecipe) : AbstractRecipeWidget(kat, 17
 		container.addChild(outputDisplay, container.topLeftAlignment(outputX, outputY))
 
 		// sits in the empty strip under the coins slot, clear of the card art and plugin buttons
-		container.addChild(levelSlider, container.topLeftAlignment(28, 71))
+		container.addChild(levelSlider, container.topLeftAlignment(4, 71))
 
 		if (hasExtraItems) addRequirementsArrow(98, 35) else addRequirementsArrow(87, 35)
 

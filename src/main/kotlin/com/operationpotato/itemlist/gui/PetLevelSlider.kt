@@ -30,18 +30,19 @@ class PetLevelSlider(
 
 	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		val active = dragging || isHovered
+		val trackX = x + LABEL_WIDTH + LABEL_GAP
 		val trackY = y + (height - TRACK_HEIGHT) / 2
-		graphics.fill(x, trackY, x + TRACK_WIDTH, trackY + TRACK_HEIGHT, if (active) ACTIVE_COLOR else TRACK_COLOR)
+		graphics.fill(trackX, trackY, trackX + TRACK_WIDTH, trackY + TRACK_HEIGHT, if (active) ACTIVE_COLOR else TRACK_COLOR)
 
 		val progress = (level - 1).toDouble() / (levels - 1)
-		val handleX = x + (progress * (TRACK_WIDTH - HANDLE_WIDTH)).roundToInt()
-		graphics.fill(handleX, y, handleX + HANDLE_WIDTH, y + height, if (active) ACTIVE_COLOR else HANDLE_COLOR)
+		val handleX = trackX + (progress * (TRACK_WIDTH - HANDLE_WIDTH)).roundToInt()
+		graphics.fill(handleX, trackY - HANDLE_HEIGHT, handleX + HANDLE_WIDTH, trackY + HANDLE_HEIGHT + TRACK_HEIGHT, if (active) ACTIVE_COLOR else HANDLE_COLOR)
 
-		graphics.centeredText(
+		graphics.text(
 			McFont.self,
-			Text.of("Lvl $level"),
-			x + TRACK_WIDTH + LABEL_GAP + LABEL_WIDTH / 2,
-			y + (height - McFont.self.lineHeight) / 2,
+			Text.of("Lvl $level").apply { withoutShadow() },
+			x + 2,
+			y + 2,
 			if (active) ACTIVE_COLOR else LABEL_COLOR,
 		)
 	}
@@ -52,7 +53,6 @@ class PetLevelSlider(
 
 	override fun onClick(event: MouseButtonEvent, doubleClick: Boolean) {
 		if (!isValidClickButton(event.buttonInfo())) return
-		if (event.x > x + TRACK_WIDTH) return
 		dragging = true
 		setLevelFromMouse(event.x)
 	}
@@ -76,7 +76,7 @@ class PetLevelSlider(
 	}
 
 	private fun setLevelFromMouse(mouseX: Double) {
-		val progress = ((mouseX - x) / (TRACK_WIDTH - HANDLE_WIDTH)).coerceIn(0.0, 1.0)
+		val progress = ((mouseX - x - LABEL_GAP - LABEL_WIDTH) / (TRACK_WIDTH - HANDLE_WIDTH)).coerceIn(0.0, 1.0)
 		updateLevel((progress * (levels - 1)).roundToInt() + 1)
 	}
 
@@ -90,12 +90,13 @@ class PetLevelSlider(
 	override fun updateWidgetNarration(output: NarrationElementOutput) {}
 
 	companion object {
-		const val WIDTH = 110
+		const val WIDTH = 118
 		const val HEIGHT = 12
 
 		private const val TRACK_WIDTH = 68
 		private const val TRACK_HEIGHT = 2
 		private const val HANDLE_WIDTH = 4
+		private const val HANDLE_HEIGHT = 4
 		private const val LABEL_GAP = 4
 		private const val LABEL_WIDTH = 38
 
