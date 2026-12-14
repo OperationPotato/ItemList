@@ -25,7 +25,9 @@ object ContainerSearcher {
 	}
 
 	private fun setItemSearch(search: String?, item: ItemStack) {
-		val searches = search?.lowercase()?.let { SearchUtils.transformSearch(it) }
+		val searches = search?.lowercase()?.let {
+			SearchUtils.transformSearch(it, fuzzy = false, allowAllWords = false)
+		}
 		val color = when {
 			searches == null -> 0
 			SearchUtils.matchesSearch(item, searches) -> 0
