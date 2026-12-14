@@ -26,10 +26,12 @@ class LootTableScreen(parent: Screen?, widgets: List<MobLootWidget>, pageIndex: 
 	override fun buildContent(layout: LinearLayout, visibleItems: List<MobLootWidget>) {
 		val mob = visibleItems.firstOrNull()?.mob
 		if (mob != null) {
+			val containerWidth = 176 + 12
+
 			val innerLayout = LinearLayout.vertical().spacing(5).apply {
 				addChild(
 					StringWidget(Text.of(mob.name, CommonColors.DARK_GRAY).apply { withoutShadow() }, font).apply {
-						setMaxWidth(this@LootTableScreen.width - 10, StringWidget.TextOverflow.SCROLLING)
+						setMaxWidth(containerWidth - 10, StringWidget.TextOverflow.SCROLLING)
 					},
 					this.newCellSettings().alignHorizontallyCenter().paddingTop(8).paddingBottom(2)
 				)
@@ -37,7 +39,6 @@ class LootTableScreen(parent: Screen?, widgets: List<MobLootWidget>, pageIndex: 
 			}
 			innerLayout.arrangeElements()
 
-			val containerWidth = 176 + 12
 			val containerHeight = innerLayout.height + 12
 
 			val container = FrameLayout(0, 0, containerWidth, containerHeight)
