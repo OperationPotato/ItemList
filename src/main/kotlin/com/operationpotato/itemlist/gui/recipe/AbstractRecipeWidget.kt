@@ -61,7 +61,9 @@ abstract class AbstractRecipeWidget(val recipe: Recipe<*>, width: Int, height: I
 	protected fun addExtra() {
 		title?.let {
 			container.addChild(
-				StringWidget(Text.of(it, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self),
+				StringWidget(Text.of(it, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self).apply {
+					setMaxWidth(this@AbstractRecipeWidget.width - 10, StringWidget.TextOverflow.SCROLLING)
+				},
 				container.newChildLayoutSettings()
 					.alignHorizontallyCenter()
 					.alignVerticallyTop()
