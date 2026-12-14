@@ -24,7 +24,8 @@ import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import kotlin.math.max
 
-class MobDropWidget(val mob: Mob, width: Int = 176) : AbstractWidget(0, 0, width, calculateHeight(mob), Text.of("Dropped By")) {
+class MobDropWidget(val mob: Mob, width: Int = 176) :
+	AbstractWidget(0, 0, width, calculateHeight(mob), Text.of("Dropped By")) {
 
 	private val container = FrameLayout(0, 0, width, height)
 
@@ -32,7 +33,9 @@ class MobDropWidget(val mob: Mob, width: Int = 176) : AbstractWidget(0, 0, width
 		container.addChild(ImageWidget.sprite(width, height, SkyBlockItemList.id("recipe/items")))
 
 		container.addChild(
-			StringWidget(Text.of(mob.name, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self),
+			StringWidget(Text.of(mob.name, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self).apply {
+				setMaxWidth(this@MobDropWidget.width - 10, StringWidget.TextOverflow.SCROLLING)
+			},
 			container.newChildLayoutSettings()
 				.alignHorizontallyCenter()
 				.alignVerticallyTop()
@@ -40,7 +43,7 @@ class MobDropWidget(val mob: Mob, width: Int = 176) : AbstractWidget(0, 0, width
 		)
 
 		val grid = GridLayout().apply { spacing(2) }
-		var index = 0
+		@Suppress("CAN_BE_VAL") var index = 0
 
 		val allDrops = mob.lootTables.flatMap { it.drops }
 		allDrops.forEach { drop ->
@@ -83,9 +86,9 @@ class MobDropWidget(val mob: Mob, width: Int = 176) : AbstractWidget(0, 0, width
 		container.arrangeElements()
 	}
 
-	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
 		container.visitWidgets { widget ->
-			widget.extractRenderState(graphics, mouseX, mouseY, a)
+			widget.extractRenderState(graphics)
 		}
 	}
 

@@ -35,7 +35,7 @@ abstract class AbstractItemPanel(
 	}
 
 	fun onScreenKeyPress(screen: Screen, event: KeyEvent): Boolean {
-		if (!this.visible) return true
+		if (!this.isVisible) return true
 		if (event.isEscape) return true
 		return !keyPressed(event)
 	}

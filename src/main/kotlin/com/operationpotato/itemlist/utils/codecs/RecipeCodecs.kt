@@ -85,7 +85,8 @@ object RecipeCodecs {
 	val RECIPE: Codec<Recipe<*>> = Codec.of(
 		DISPATCH as Encoder<Recipe<*>>,
 		object : Decoder<Recipe<*>> {
-			override fun <T> decode(ops: DynamicOps<T>, input: T): DataResult<Pair<Recipe<*>, T>> {
+			//~ if >26.3 'fun <T> ' -> 'fun <T: Any> '
+			override fun <T: Any> decode(ops: DynamicOps<T>, input: T): DataResult<Pair<Recipe<*>, T>> {
 				return DISPATCH.decode(ops, input)
 			}
 		}

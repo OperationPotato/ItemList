@@ -25,10 +25,11 @@ abstract class AbstractPopupScreen(title: Component, val parent: Screen?) : Scre
 		)
 	}
 
-	override fun extractBackground(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
-		parent?.extractRenderState(graphics, -1, -1, a)
+	override fun extractBackground(graphics: GuiGraphicsExtractor) {
+		//~ if >26.3 ', -1, -1, a)' -> ')'
+		parent?.extractRenderState(graphics)
 		graphics.fill(0, 0, width, height, BACKGROUND_COLOR)
-		super.extractBackground(graphics, mouseX, mouseY, a)
+		super.extractBackground(graphics)
 	}
 
 	override fun resize(width: Int, height: Int) {
