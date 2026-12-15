@@ -4,10 +4,12 @@ import com.operationpotato.itemlist.SkyBlockItemList
 import com.operationpotato.itemlist.gui.EntireListWidget
 import com.operationpotato.itemlist.utils.ThreadUtils.cancelAndSubmit
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import tech.thatgravyboat.repolib.api.RepoAPI
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.location.SkyBlockLocationEvent
 import tech.thatgravyboat.skyblockapi.api.events.repo.RepoEvent
+import tech.thatgravyboat.skyblockapi.helpers.McLevel
 import java.util.concurrent.Future
 
 object ItemListPreloader {
@@ -17,6 +19,7 @@ object ItemListPreloader {
 		// Registries are replaced on reconnect, so everything built from them must be dropped
 		ClientConfigurationConnectionEvents.COMPLETE.register { _, _ -> ReloadableLazy.invalidateAll() }
 
+		ClientPlayConnectionEvents.JOIN.register { _, _, _ -> preload() }
 		SkyBlockAPI.eventBus.register<SkyBlockLocationEvent.Join> { preload() }
 		SkyBlockAPI.eventBus.register<RepoEvent.Reload> {
 			ReloadableLazy.invalidateAll()
@@ -26,6 +29,8 @@ object ItemListPreloader {
 
 	fun preload() {
 		if (!RepoAPI.isInitialized()) return
+		// Components aren't bound until a world is loaded
+		if (!McLevel.hasLevel) return
 		if (!SkyBlockItemList.isEnabled()) return
 		future = ThreadUtils.SORTING_EXECUTOR.cancelAndSubmit(future) {
 			try {
