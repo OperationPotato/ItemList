@@ -15,6 +15,7 @@ import tech.thatgravyboat.skyblockapi.helpers.McScreen
 object PluginManager {
 	private val plugins: List<Plugin> =
 		FabricLoader.getInstance().getEntrypoints("skyblock-item-list", Plugin::class.java)
+			.sortedByDescending { it is DefaultPlugin } // load DefaultPlugin first
 	private val exclusionZoneManager = ExclusionZoneManagerImpl()
 	private val excludedScreensManager = ExcludedScreensManagerImpl()
 	private val hoveredItemManager = HoveredItemManagerImpl()
