@@ -74,13 +74,13 @@ loom {
 	runConfigs["client"].apply {
 		generateRunConfig = true
 		runDirectory = project.file("../../run")
-		val modsDir = rootProject.projectDir.resolve("run/mods/${sc.current.project}/")
+		val modsDir = project.layout.settingsDirectory.file("run/mods/${sc.current.project}/").asFile
 		modsDir.mkdirs()
 		jvmArguments.add("-Dfabric.modsFolder=$modsDir")
 	}
 
 	accessWidenerPath = sc.process(
-		rootProject.file("src/main/resources/skyblock-item-list.classtweaker"),
+		project.layout.settingsDirectory.file("src/main/resources/skyblock-item-list.classtweaker").asFile,
 		"build/skyblock-item-list.classtweaker"
 	)
 }
