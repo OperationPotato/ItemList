@@ -27,6 +27,9 @@ class CollapsibleStackDisplay(
 	var hoveredChildIndex = -1
 	var filteredFamilyItems = familyItems
 
+	var lastSingleItem: SkyBlockItems.Item? = null
+	var lastSingleStack: ItemStack? = null
+
 	override val hoveredStack: ItemStack
 		get() {
 			if (isExpanded && hoveredChildIndex in filteredFamilyItems.indices) {
@@ -91,11 +94,14 @@ class CollapsibleStackDisplay(
 		val overParent = mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + height
 		val (cols, _, popoutX, popoutY, expandedWidth, expandedHeight) = getPopOutState()
 
-		if (overParent) {
+		val isSingleItem = filteredFamilyItems.size == 1
+
+		if (overParent && !isSingleItem) {
 			isExpanded = true
 			hoveredChildIndex = -1
-		} else if (isExpanded) {
-			val overExpanded = mouseX >= popoutX && mouseX < popoutX + expandedWidth && mouseY >= popoutY && mouseY < popoutY + expandedHeight
+		} else if (isExpanded && !isSingleItem) {
+			val overExpanded = mouseX >= popoutX && mouseX < popoutX + expandedWidth &&
+				mouseY >= popoutY && mouseY < popoutY + expandedHeight
 			if (overExpanded) {
 				val relX = (mouseX - popoutX) / (STACK_SIZE * scale)
 				val relY = (mouseY - popoutY) / (STACK_SIZE * scale)
@@ -109,8 +115,19 @@ class CollapsibleStackDisplay(
 		}
 
 		if (!isExpanded) {
+			val item = super.stack
+			if (isSingleItem) { // in case there's only one child in the group we display the child
+				val lazyItem = filteredFamilyItems.first()
+				if (lastSingleItem != lazyItem) {
+					lastSingleStack = lazyItem.stack.create()
+					lastSingleItem = lazyItem
+				}
+				super.stack = lastSingleStack ?: item
+			}
 			super.extractWidgetRenderState(graphics)
-			graphics.pushPop {
+			if (isSingleItem) {
+				super.stack = item
+			} else graphics.pushPop {
 				graphics.translate(x, y)
 				graphics.scale(scale, scale)
 				graphics.text(McFont.self, "+", 10, 10, CommonColors.WHITE)
