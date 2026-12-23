@@ -21,12 +21,13 @@ import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.client.renderer.Rect2i
 import net.minecraft.world.effect.MobEffectInstance
 import org.jetbrains.annotations.ApiStatus
+import tech.thatgravyboat.repolib.api.recipes.CraftingRecipe
 import tech.thatgravyboat.repolib.api.recipes.Recipe
-import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId.Companion.getSkyBlockId
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McFont
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.utils.extentions.getHoveredSlot
+import tech.thatgravyboat.skyblockapi.utils.extentions.getSkyBlockId
 import tech.thatgravyboat.skyblockapi.utils.extentions.left
 import tech.thatgravyboat.skyblockapi.utils.extentions.right
 import tech.thatgravyboat.skyblockapi.utils.extentions.top
@@ -55,10 +56,8 @@ class DefaultPlugin : Plugin {
 
 	override fun registerRecipeButtons(manager: RecipeButtonManager) {
 		manager.addProvider { recipeObj, stack ->
-			val id = stack.getSkyBlockId()?.skyblockId
-			if ((recipeObj as? Recipe<*>)?.type() != Recipe.Type.CRAFTING || id == null) {
-				return@addProvider Optional.empty()
-			}
+			val recipe = recipeObj as? CraftingRecipe ?: return@addProvider Optional.empty()
+			val id = recipe.viewRecipeId ?: stack.getSkyBlockId() ?: return@addProvider Optional.empty()
 			Optional.of(
 				Button.builder(Text.of("+")) {
 					McClient.sendCommand("viewrecipe $id")
