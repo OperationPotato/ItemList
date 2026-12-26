@@ -127,6 +127,7 @@ abstract class AbstractItemList(width: Int, height: Int) :
 	private val minScale = 0.5f
 	private val maxScale = 3f
 	fun scrollItemSize(scrollY: Double) {
+		val previousSize = itemSize
 		itemSize += if (scrollY > 0) 1 else -1
 		itemSize = itemSize.coerceIn(
 			(minScale * StackDisplay.STACK_SIZE).toInt(),
@@ -136,6 +137,8 @@ abstract class AbstractItemList(width: Int, height: Int) :
 			x + width / 2, itemListHeight / 2, 0.75.seconds,
 			Component.literal("${(itemSize / StackDisplay.STACK_SIZE.toFloat() * 100).toInt()}%"), McFont.self
 		)
+		// ignore resize if size unchanged, i.e. at limits.
+		if (itemSize == previousSize) return
 		scaleChildren()
 		updatePositionsAsync()
 	}
