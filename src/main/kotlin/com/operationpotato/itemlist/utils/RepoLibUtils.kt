@@ -144,6 +144,7 @@ object RepoLibUtils {
 				addAll(originalLore)
 				add(Text.of("           ") {
 					strikethrough = true
+					color = TextColor.DARK_GRAY
 				})
 			}
 
@@ -188,6 +189,7 @@ object RepoLibUtils {
 				addAll(originalLore)
 				add(Text.of("           ") {
 					strikethrough = true
+					color = TextColor.DARK_GRAY
 				})
 			}
 

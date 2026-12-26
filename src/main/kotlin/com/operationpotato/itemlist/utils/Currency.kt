@@ -81,8 +81,8 @@ sealed class Currency(val itemName: MutableComponent) {
 	)
 
 	// Garden
-	data object Copper : SkullCurrency(
-		Text.of("Copper", TextColor.RED),
+	data object Brass : SkullCurrency(
+		Text.of("Brass", TextColor.RED),
 		"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWMyNjU4MDNkMWNjMmUzMWY3OTUxZmZlY2JlZjUwZTA3OGMzNjYyOWQ1ZDA5MDc4YjkxYmE0ZGNkNDRjYTI5YyJ9fX0="
 	)
 
@@ -184,7 +184,7 @@ sealed class Currency(val itemName: MutableComponent) {
 		fun getCurrencyById(id: String): Currency = when (id.lowercase()) {
 			"coin" -> Coin
 			"bit" -> Bit
-			"copper" -> Copper
+			"brass", "copper" -> Brass
 			"pelt" -> Pelt
 			"kernel" -> Kernel
 			"north_star" -> NorthStar

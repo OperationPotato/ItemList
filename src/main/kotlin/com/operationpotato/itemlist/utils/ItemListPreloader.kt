@@ -6,22 +6,27 @@ import com.operationpotato.itemlist.utils.ThreadUtils.cancelAndSubmit
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationConnectionEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import tech.thatgravyboat.repolib.api.RepoAPI
+import tech.thatgravyboat.repolib.api.RepoStatus
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.events.location.SkyBlockLocationEvent
 import tech.thatgravyboat.skyblockapi.api.events.repo.RepoEvent
 import tech.thatgravyboat.skyblockapi.helpers.McLevel
 import java.util.concurrent.Future
 
+/**
+ * Keeps the cached item list in sync with the registries and the SkyBlock repo.
+ */
 object ItemListPreloader {
 	private var future: Future<*>? = null
 
 	fun init() {
-		// Registries are replaced on reconnect, so everything built from them must be dropped
+		// Registries are replaced on reconnect, so everything built from them must be dropped.
 		ClientConfigurationConnectionEvents.COMPLETE.register { _, _ -> ReloadableLazy.invalidateAll() }
 
 		ClientPlayConnectionEvents.JOIN.register { _, _, _ -> preload() }
 		SkyBlockAPI.eventBus.register<SkyBlockLocationEvent.Join> { preload() }
 		SkyBlockAPI.eventBus.register<RepoEvent.Reload> {
+			if (it.status != RepoStatus.SUCCESS) return@register
 			ReloadableLazy.invalidateAll()
 			preload()
 		}

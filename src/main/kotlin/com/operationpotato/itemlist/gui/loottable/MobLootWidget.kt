@@ -32,7 +32,9 @@ class MobLootWidget(val mob: Mob, lootTable: LootTable, width: Int = 176) :
 		val title = if (lootTable.mobLevel == 0) lootTable.name
 		else "[Lvl ${lootTable.mobLevel}] ${lootTable.name}"
 		container.addChild(
-			StringWidget(Text.of(title, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self),
+			StringWidget(Text.of(title, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self).apply {
+				setMaxWidth(this@MobLootWidget.width - 10, StringWidget.TextOverflow.SCROLLING)
+			},
 			container.newChildLayoutSettings()
 				.alignHorizontallyCenter()
 				.alignVerticallyTop()

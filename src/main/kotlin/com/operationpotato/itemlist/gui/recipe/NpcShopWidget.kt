@@ -34,7 +34,9 @@ class NpcShopWidget private constructor(npc: String, results: List<ItemStack>, w
 
 		val title = SkyBlockMobsRepo.get(npc)?.name ?: npc
 		container.addChild(
-			StringWidget(Text.of(title, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self),
+			StringWidget(Text.of(title, CommonColors.DARK_GRAY).apply { withoutShadow() }, McFont.self).apply {
+				setMaxWidth(this@NpcShopWidget.width - 10, StringWidget.TextOverflow.SCROLLING)
+			},
 			container.newChildLayoutSettings()
 				.alignHorizontallyCenter()
 				.alignVerticallyTop()
@@ -83,7 +85,7 @@ class NpcShopWidget private constructor(npc: String, results: List<ItemStack>, w
 		}
 	}
 
-		override fun keyPressed(event: KeyEvent): Boolean {
+	override fun keyPressed(event: KeyEvent): Boolean {
 		var handled = false
 		container.visitWidgets { widget ->
 			if (widget.isHovered && widget.keyPressed(event)) {

@@ -2,7 +2,7 @@
 minecraft = "26.4"
 mcRange = "~26.4"
 fabric-api = "0.169.3+26.4"
-skyblock-api = "4.3.5"
+skyblock-api = "4.3.10"
 modmenu = "22.0.0-rc.1"
 lattice = "2.3.0"
 
