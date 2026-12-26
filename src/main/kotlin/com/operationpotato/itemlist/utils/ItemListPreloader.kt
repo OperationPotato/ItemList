@@ -84,7 +84,12 @@ object ItemListPreloader {
 			// Create the stacks too so the first search doesn't have to
 			children.forEach {
 				if (Thread.currentThread().isInterrupted) return
-				it.warmUp()
+				try {
+					it.warmUp()
+				} catch (e: Exception) {
+					// Can fail if the server changes meanwhile, the stack is then created when needed
+					SkyBlockItemList.logger.debug("Failed to preload an item list entry", e)
+				}
 			}
 			SkyBlockItemList.logger.info(
 				"Preloaded {} item list entries in {} ms",
