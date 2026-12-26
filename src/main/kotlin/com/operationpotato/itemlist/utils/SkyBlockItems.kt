@@ -11,7 +11,8 @@ import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockPotionsRepo
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockRunesRepo
 
 object SkyBlockItems {
-	val items by reloadableLazy<List<Item>>(cacheable = { it.isNotEmpty() }) { getAllItems() }
+	val unsortedItems by reloadableLazy<List<Item>>(cacheable = { it.isNotEmpty() }) { loadItems().toList() }
+	val items by reloadableLazy<List<Item>>(cacheable = { it.isNotEmpty() }) { unsortedItems.sortedWith(::sortByIdAndNumber) }
 
 	private val attributeNames by reloadableLazy { getAllAttributeNames() }
 	private val enchantNames by reloadableLazy { getAllEnchantmentNames() }
@@ -80,14 +81,14 @@ object SkyBlockItems {
 		}.flatten()
 	}
 
-	private fun getAllItems(): List<Item> {
-		if (!RepoAPI.isInitialized()) return listOf()
-		val allItems: MutableList<Item> = mutableListOf()
+	// Fills RepoItemCache, so only iterate this on the render thread
+	fun loadItems(): Sequence<Item> = sequence {
+		if (!RepoAPI.isInitialized()) return@sequence
 
 		attributeNames.forEach { key ->
 			val stack = SkyBlockAttributesRepo.getLazyItemStack(key) ?: return@forEach
 			val isVanilla = RepoAPI.overlays().getAttribute(key)?.vanilla() ?: false
-			allItems.add(Item(stack, SkyBlockItemCategory.ATTRIBUTE, key, isVanilla))
+			yield(Item(stack, SkyBlockItemCategory.ATTRIBUTE, key, isVanilla))
 		}
 
 		enchantNames.forEach { key ->
@@ -95,13 +96,13 @@ object SkyBlockItems {
 			val id = key.id.replace(Regex("^ULTIMATE_"), "")
 			val isVanilla = RepoAPI.overlays().getEnchantment(key.id, key.level ?: 1)?.vanilla() ?: false
 			val item = Item(stack, SkyBlockItemCategory.ENCHANTMENT, "$id;${key.level}", isVanilla, "${key.id};${key.level}")
-			allItems.add(item)
+			yield(item)
 		}
 
 		itemNames.forEach { key ->
 			val stack = SkyBlockItemsRepo.getLazyItemStack(key) ?: return@forEach
 			val isVanilla = RepoAPI.overlays().getItem(key)?.vanilla() ?: false
-			allItems.add(Item(stack, SkyBlockItemCategory.ITEM, key, isVanilla))
+			yield(Item(stack, SkyBlockItemCategory.ITEM, key, isVanilla))
 		}
 
 		entityNames.forEach { key ->
@@ -110,13 +111,13 @@ object SkyBlockItems {
 			val isNpc = SkyBlockMobsRepo.npcSuffixes.any { type == it }
 			val category = if (isNpc) SkyBlockItemCategory.NPC else SkyBlockItemCategory.MOB
 			val isVanilla = RepoAPI.overlays().getMob(key)?.vanilla() ?: false
-			allItems.add(Item(stack, category, key, isVanilla))
+			yield(Item(stack, category, key, isVanilla))
 		}
 
 		petNames.forEach { key ->
 			val stack = SkyBlockPetsRepo.getLazyItemStack(key) ?: return@forEach
 			val isVanilla = RepoAPI.overlays().getPet(key.id, key.rarity.name)?.vanilla() ?: false
-			allItems.add(Item(stack, SkyBlockItemCategory.PET, "${key.id};${key.rarity.ordinal}", isVanilla))
+			yield(Item(stack, SkyBlockItemCategory.PET, "${key.id};${key.rarity.ordinal}", isVanilla))
 		}
 
 		potionNames.forEach { key ->
@@ -124,16 +125,14 @@ object SkyBlockItems {
 			val id = key.id.replace(Regex("^POTION_"), "")
 			val isVanilla = RepoAPI.overlays().getPotion(key.id, key.level ?: 1)?.vanilla() ?: false
 			val item = Item(stack, SkyBlockItemCategory.POTION, "$id;${key.level}", isVanilla, "${key.id};${key.level}")
-			allItems.add(item)
+			yield(item)
 		}
 
 		runeNames.forEach { key ->
 			val stack = SkyBlockRunesRepo.getLazyItemStack(key) ?: return@forEach
 			val isVanilla = RepoAPI.overlays().getRune(key.id, key.tier ?: 1)?.vanilla() ?: false
-			allItems.add(Item(stack, SkyBlockItemCategory.RUNE, "${key.id};${key.id}", isVanilla))
+			yield(Item(stack, SkyBlockItemCategory.RUNE, "${key.id};${key.id}", isVanilla))
 		}
-
-		return allItems.sortedWith(::sortByIdAndNumber)
 	}
 
 	data class Item(
