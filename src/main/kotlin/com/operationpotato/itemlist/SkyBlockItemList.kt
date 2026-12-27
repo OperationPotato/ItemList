@@ -15,6 +15,9 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents
@@ -55,6 +58,14 @@ object SkyBlockItemList : ClientModInitializer {
 			FavoritesManager.save()
 		}
 		if (McClient.isDev) ClientCommandRegistrationCallback.EVENT.register(DebugCommands::register)
+
+		HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS) {
+			if (hideEffects()) {
+				//~ if >= 26.4 '_, _' -> '_'
+				return@replaceElement HudElement { _ -> }
+			}
+			return@replaceElement it
+		}
 
 		PictureInPictureRendererRegistry.register { ScaledItemRenderer() }
 	}
@@ -179,6 +190,7 @@ object SkyBlockItemList : ClientModInitializer {
 	}
 
 	fun isEnabled() = LocationAPI.isOnSkyBlock || McClient.isDev || ConfigManager.get().general.showOutsideSkyBlock
+	fun hideEffects() = isEnabled() && (instance?.isVisible ?: false) && ConfigManager.get().general.hideEffects
 
 	@JvmStatic
 	fun id(path: String): Identifier = Identifier.fromNamespaceAndPath("skyblock-item-list", path)
