@@ -190,7 +190,7 @@ object SkyBlockItemList : ClientModInitializer {
 	}
 
 	fun isEnabled() = LocationAPI.isOnSkyBlock || McClient.isDev || ConfigManager.get().general.showOutsideSkyBlock
-	fun hideEffects() = isEnabled() && ConfigManager.get().general.hideEffects
+	fun hideEffects() = isEnabled() && (instance?.isVisible ?: false) && ConfigManager.get().general.hideEffects
 
 	@JvmStatic
 	fun id(path: String): Identifier = Identifier.fromNamespaceAndPath("skyblock-item-list", path)
