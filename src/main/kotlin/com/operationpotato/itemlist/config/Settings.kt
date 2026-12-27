@@ -103,6 +103,13 @@ class Settings {
 		var rightClickAction: ItemClickAction = ItemClickAction.OPEN_INDEPENDENT_WIKI
 
 		@LatticeOption(
+			title = "Hide Effects in Inventory",
+			description = "Hides the effect list in the inventory."
+		)
+		@LatticeWidgetButton
+		var hideEffects: Boolean = false
+
+		@LatticeOption(
 			title = "Show Outside SkyBlock",
 			description = "Items will show up with missing textures if you do not have the SkyBlock Resource Pack enabled." +
 				"\nTo get textures, you can use \"/sbapi pack stable\" to apply Hypixel's Pack."
