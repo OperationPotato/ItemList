@@ -32,7 +32,9 @@ class CollapsibleStackDisplay(
 
 	override val hoveredStack: ItemStack
 		get() {
-			if (isExpanded && hoveredChildIndex in filteredFamilyItems.indices) {
+			if (filteredFamilyItems.size == 1) {
+				return filteredFamilyItems.first().stack.create()
+			} else if (isExpanded && hoveredChildIndex in filteredFamilyItems.indices) {
 				return filteredFamilyItems[hoveredChildIndex].stack.create()
 			}
 			return stack
