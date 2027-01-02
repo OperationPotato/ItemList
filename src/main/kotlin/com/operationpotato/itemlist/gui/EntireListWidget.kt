@@ -66,10 +66,11 @@ class EntireListWidget(width: Int, height: Int) : AbstractItemList(width, height
 			val displays: MutableList<StackDisplay> = mutableListOf()
 
 			if (RepoAPI.isInitialized()) {
-				val itemsById = SkyBlockItems.items.associateBy { it.repoId.uppercase() }
+				val items = SkyBlockItems.items
+				val itemsById = items.associateBy { it.repoId.uppercase() }
 				val processed = mutableSetOf<String>()
 
-				SkyBlockItems.items.forEach { item ->
+				items.forEach { item ->
 					val upperId = item.repoId.uppercase()
 					if (processed.contains(upperId)) return@forEach
 
